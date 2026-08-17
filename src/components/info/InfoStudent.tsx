@@ -25,7 +25,8 @@ const styles = StyleSheet.create({
         backgroundColor:COLOR.secondary,
         borderColor:COLOR.primary,
         borderWidth:2,
-        borderRadius:10
+        borderRadius:10,
+        margin:10
     },
     textHeader:{
         fontSize:20,

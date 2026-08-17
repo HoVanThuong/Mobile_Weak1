@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View } from 'react-native'
+import { StyleSheet, Text, View , Pressable, Image} from 'react-native'
 import React from 'react'
 import { COLOR } from '../../themes/colors'
 
@@ -8,7 +8,23 @@ const AvatarAndInfo = (props: Props) => {
   return (
     <View style={styles.container}>
       <View style={styles.infoContainer}>
-        <Text style={styles.svImg}>SV</Text>
+        
+        <Pressable 
+            style={({ pressed }) => [
+                pressed && { opacity: 0.7 } 
+            ]}
+            accessibilityRole="imagebutton"
+            accessibilityLabel="Nhấn để xem ảnh đại diện lớn"
+            accessibilityState={{ disabled: false }}
+            onPress={() => console.log('Xem ảnh')}
+        >
+            <Image 
+                source={require('../../../assets/icon.png')}
+                style={styles.svImg} 
+                resizeMode="cover" 
+            />
+        </Pressable>
+
         <View style={styles.svInfo}>
             <Text style={styles.textName}>Nguyen Minh Anh</Text>
             <Text style={styles.textMssv}>Ma sinh vien: 23661861</Text>
@@ -31,6 +47,8 @@ const styles = StyleSheet.create({
         padding: 20,
     },
     svImg:{
+        width:20,
+        height:20,
         padding:30,
         borderRadius:100,
         backgroundColor:COLOR.primary,

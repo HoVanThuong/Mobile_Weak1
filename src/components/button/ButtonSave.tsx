@@ -3,19 +3,30 @@ import React from 'react'
 import { COLOR } from '../../themes/colors'
 
 type Props = {
-    // disable?:boolean,
-    // isLoading?:boolean,
-    // onPress:()
+    disable?:boolean,
+    onPress:() => void
 }
 
-const ButtonSave = (props: Props) => {
+const ButtonSave = ({disable, onPress}: Props) => {
   return (
     <View style={styles.container}>
         <Pressable
+            onPress={onPress}
+            disabled={disable}
 
-            style={styles.buttonSave}
+            accessibilityRole='button'
+            accessibilityLabel='Nút lưu hồ sơ'
+            accessibilityState={{disabled:disable}}
+
+            hitSlop={{top:10, bottom:10, left:10, right:10}}
+
+            style={({pressed})=>[
+                styles.buttonSave,
+                disable && styles.buttonDis,
+                pressed && !disable && styles.buttonPressed
+            ]}
         >
-            Luu Ho So
+            <Text style={styles.text}>Lưu hồ sơ</Text>
         </Pressable>
     </View>
   )
@@ -30,13 +41,22 @@ const styles = StyleSheet.create({
     buttonSave:{
         backgroundColor:COLOR.primary,
         borderRadius:10,
-        color:COLOR.secondary,
-        fontWeight:"bold",
         padding:10,
-        textAlign:"center",
-        marginTop:20
+        marginTop:20,
+        margin:10
+    },
+    buttonPressed: {
+        opacity: 0.7, 
+        backgroundColor: "red"
     },
     buttonDis:{
-        opacity:0.2
+        opacity:0.2,
+        backgroundColor:"gray"
+    },
+    text:{
+        color:COLOR.secondary,
+        fontWeight:"bold",
+        textAlign:"center",
+        fontSize:20
     }
 })
